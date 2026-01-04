@@ -1,0 +1,39 @@
+# Byte-compiled / optimized / compressed files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg-info/
+.eggs/
+
+# Virtual environment
+venv/
+env/
+.venv/
+# other names you might use for virtual environments
+# e.g. .env, virtualenv, etc.
+
+# Editor/IDE-specific files
+.idea/  # PyCharm
+.vscode/ # VS Code (often kept for shared settings, but local files can be ignored)
+*.swp   # vim
+
+# Miscellaneous temporary files
+build/
+dist/
+*.egg
+*.manifest
+*.spec
+
+# Jupyter Notebook files
+.ipynb_checkpoints
+
+# OS generated files
+.DS_Store # macOS
+Thumbs.db # Windows
+
+# Sensitive files (add as needed)
+*.env
+.env.local
+secrets.json
+config.ini

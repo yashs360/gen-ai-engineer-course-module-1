@@ -1,0 +1,173 @@
+{
+  "metrics": {
+    "num_questions": 20,
+    "average_accuracy": 4.95,
+    "pass_rate": 1.0,
+    "score_distribution": {
+      "5": 19,
+      "4": 1
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "question": "What is DynamoDB known for?",
+      "expected_answer": "Providing consistent performance at scale.",
+      "model_answer": "DynamoDB is known for providing consistent performance at scale.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately reflects the expected answer, stating that DynamoDB is known for providing consistent performance at scale without any omissions or inaccuracies."
+    },
+    {
+      "id": 2,
+      "question": "During the 66-hour Prime Day sale in 2021, what was the peak number of requests per second handled by DynamoDB?",
+      "expected_answer": "89.2 Million requests per second",
+      "model_answer": "During the 66-hour Prime Day sale in 2021, DynamoDB handled a peak of 89.2 million requests per second.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately states that during the 66-hour Prime Day sale in 2021, DynamoDB handled a peak of 89.2 million requests per second, which matches the expected answer perfectly."
+    },
+    {
+      "id": 3,
+      "question": "What is the primary goal of DynamoDB's design?",
+      "expected_answer": "To provide consistent performance at scale.",
+      "model_answer": "The primary goal of DynamoDB's design is to provide consistent performance at scale.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer is fully correct and matches the expected meaning exactly."
+    },
+    {
+      "id": 4,
+      "question": "What is the expected performance DynamoDB aims to provide in most cases?",
+      "expected_answer": "Low single-digit millisecond, less than 5 millisecond.",
+      "model_answer": "DynamoDB aims to provide low single-digit millisecond performance in most cases, less than five milliseconds.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately reflects the expected performance of DynamoDB, stating 'low single-digit millisecond performance in most cases, less than five milliseconds,' which matches the expected answer perfectly."
+    },
+    {
+      "id": 5,
+      "question": "What is the most important workload pattern Amazon started with when designing DynamoDB?",
+      "expected_answer": "Multi-tenancy at scale.",
+      "model_answer": "Multi-tenancy is the most important workload pattern Amazon started with when designing DynamoDB.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately states that multi-tenancy is the most important workload pattern Amazon started with when designing DynamoDB, which matches the expected answer perfectly."
+    },
+    {
+      "id": 6,
+      "question": "Besides multi-tenancy, what other workload patterns were considered for DynamoDB?",
+      "expected_answer": "High resource utilization, boundless scale to tables, predictable performance, high availability, fast recovery, replication, and flexible use case support.",
+      "model_answer": "Other workload patterns considered for DynamoDB were high resource utilization, boundless scale to tables, predictable performance, high availability leading to fast recovery and replication, and flexible use case support.",
+      "accuracy_score": 4,
+      "reasoning": "The model answer includes all the key workload patterns mentioned in the expected answer, but it combines 'high availability' with 'fast recovery and replication' in a way that slightly alters the original structure. This could be seen as a minor omission in clarity, but the overall meaning remains intact."
+    },
+    {
+      "id": 7,
+      "question": "How are items uniquely identified in a DynamoDB table?",
+      "expected_answer": "By a primary key.",
+      "model_answer": "Each item is uniquely identified by a primary key. This primary key can have two parts: the partition key and the sort key. The sort key is optional.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer correctly states that items in a DynamoDB table are uniquely identified by a primary key and accurately describes the components of the primary key, including the optional sort key."
+    },
+    {
+      "id": 8,
+      "question": "What are the two parts of a primary key in DynamoDB?",
+      "expected_answer": "Partition key and sort key.",
+      "model_answer": "The two parts of a primary key in DynamoDB are the partition key and the sort key.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer correctly identifies both parts of a primary key in DynamoDB as the partition key and the sort key, matching the expected answer perfectly."
+    },
+    {
+      "id": 9,
+      "question": "Which part of the primary key is mandatory in DynamoDB?",
+      "expected_answer": "Partition key.",
+      "model_answer": "The partition key is mandatory in DynamoDB.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer correctly identifies the partition key as the mandatory part of the primary key in DynamoDB, which matches the expected answer."
+    },
+    {
+      "id": 10,
+      "question": "What is the purpose of the partition key?",
+      "expected_answer": "To determine which partition your data would go into.",
+      "model_answer": "The partition key helps determine which partition your data would go into.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately reflects the expected answer, conveying the same meaning without any omissions or inaccuracies."
+    },
+    {
+      "id": 11,
+      "question": "What is the purpose of the sort key?",
+      "expected_answer": "To determine the order in which your data is being stored within a partition.",
+      "model_answer": "The sort key helps determine the order in which your data is being stored within a partition.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately reflects the expected answer, stating that the sort key helps determine the order of data storage within a partition, which is the correct and complete meaning."
+    },
+    {
+      "id": 12,
+      "question": "What happens if you don't provide a sort key?",
+      "expected_answer": "Partition key becomes the primary key.",
+      "model_answer": "If you don't provide the sort key, the partition key becomes the primary key.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately states that if a sort key is not provided, the partition key becomes the primary key, which matches the expected answer perfectly."
+    },
+    {
+      "id": 13,
+      "question": "What feature does DynamoDB support to allow queries based on attributes other than the primary key?",
+      "expected_answer": "Secondary indexes.",
+      "model_answer": "DynamoDB offers support for secondary indexes, which allow queries based on attributes other than the primary key.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer correctly identifies that DynamoDB supports secondary indexes, which allow queries based on attributes other than the primary key, matching the expected answer perfectly."
+    },
+    {
+      "id": 14,
+      "question": "What is the structure of data within a secondary index?",
+      "expected_answer": "DynamoDB tables with two or n columns where the First Column is the indexed value where the second column is the primary key",
+      "model_answer": "Secondary indexes are literally like DynamoDB tables with two columns or n columns where the first column is the indexed value and the second column is the primary key.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately describes the structure of secondary indexes in DynamoDB, matching the expected answer in both content and meaning."
+    },
+    {
+      "id": 15,
+      "question": "What does disjoint mean in the context of DynamoDB partitions?",
+      "expected_answer": "No two partitions would share the data.",
+      "model_answer": "Each partition is disjoint means that no two partitions would share the data, they are mutually exclusive.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately conveys the meaning of 'disjoint' in the context of DynamoDB partitions, stating that no two partitions share data and that they are mutually exclusive, which aligns perfectly with the expected answer."
+    },
+    {
+      "id": 16,
+      "question": "What does each partition hold?",
+      "expected_answer": "Contiguous key ranges.",
+      "model_answer": "Each partition holds a subset of data which is a contiguous key range.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately describes that each partition holds a subset of data that is a contiguous key range, which matches the expected answer perfectly."
+    },
+    {
+      "id": 17,
+      "question": "How does DynamoDB ensure data durability and high availability?",
+      "expected_answer": "By replicating partitions across multiple nodes with some replication factor.",
+      "model_answer": "DynamoDB replicates each partition across multiple nodes with a replication factor (typically 3). These replicas are distributed across multiple availability zones. This ensures that even if one node or even an entire availability zone goes down, the data remains available from other replicas.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately describes how DynamoDB ensures data durability and high availability by mentioning the replication of partitions across multiple nodes with a replication factor, and it correctly notes the distribution of these replicas across multiple availability zones."
+    },
+    {
+      "id": 18,
+      "question": "What is the purpose of distributing replicas across multiple availability zones?",
+      "expected_answer": "To ensure high availability.",
+      "model_answer": "To give high redundancy and to ensure high availability, ensuring that even if one data center goes down, you would still have other data centers to serve the exact same data.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately captures the purpose of distributing replicas across multiple availability zones by emphasizing both high redundancy and high availability, which aligns perfectly with the expected answer."
+    },
+    {
+      "id": 19,
+      "question": "What happens when one of the availability zones goes down?",
+      "expected_answer": "You would still be able to serve the traffic from other zones.",
+      "model_answer": "You would still be able to serve the traffic from other availability zones.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer accurately reflects the expected answer, conveying the same meaning that traffic can still be served from other availability zones."
+    },
+    {
+      "id": 20,
+      "question": "What are the copies of partitions called?",
+      "expected_answer": "Replicas.",
+      "model_answer": "These are called replicas.",
+      "accuracy_score": 5,
+      "reasoning": "The model answer correctly identifies that copies of partitions are called 'replicas', which matches the expected answer perfectly."
+    }
+  ]
+}

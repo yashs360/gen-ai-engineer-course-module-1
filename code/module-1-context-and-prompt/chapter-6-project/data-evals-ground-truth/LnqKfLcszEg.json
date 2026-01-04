@@ -1,0 +1,502 @@
+[
+  {
+    "id": 1,
+    "question": "What is DynamoDB known for?",
+    "answer": "Providing consistent performance at scale."
+  },
+  {
+    "id": 2,
+    "question": "During the 66-hour Prime Day sale in 2021, what was the peak number of requests per second handled by DynamoDB?",
+    "answer": "89.2 Million requests per second"
+  },
+  {
+    "id": 3,
+    "question": "What is the primary goal of DynamoDB's design?",
+    "answer": "To provide consistent performance at scale."
+  },
+  {
+    "id": 4,
+    "question": "What is the expected performance DynamoDB aims to provide in most cases?",
+    "answer": "Low single-digit millisecond, less than 5 millisecond."
+  },
+  {
+    "id": 5,
+    "question": "What is the most important workload pattern Amazon started with when designing DynamoDB?",
+    "answer": "Multi-tenancy at scale."
+  },
+  {
+    "id": 6,
+    "question": "Besides multi-tenancy, what other workload patterns were considered for DynamoDB?",
+    "answer": "High resource utilization, boundless scale to tables, predictable performance, high availability, fast recovery, replication, and flexible use case support."
+  },
+  {
+    "id": 7,
+    "question": "How are items uniquely identified in a DynamoDB table?",
+    "answer": "By a primary key."
+  },
+  {
+    "id": 8,
+    "question": "What are the two parts of a primary key in DynamoDB?",
+    "answer": "Partition key and sort key."
+  },
+  {
+    "id": 9,
+    "question": "Which part of the primary key is mandatory in DynamoDB?",
+    "answer": "Partition key."
+  },
+  {
+    "id": 10,
+    "question": "What is the purpose of the partition key?",
+    "answer": "To determine which partition your data would go into."
+  },
+  {
+    "id": 11,
+    "question": "What is the purpose of the sort key?",
+    "answer": "To determine the order in which your data is being stored within a partition."
+  },
+  {
+    "id": 12,
+    "question": "What happens if you don't provide a sort key?",
+    "answer": "Partition key becomes the primary key."
+  },
+  {
+    "id": 13,
+    "question": "What feature does DynamoDB support to allow queries based on attributes other than the primary key?",
+    "answer": "Secondary indexes."
+  },
+  {
+    "id": 14,
+    "question": "What is the structure of data within a secondary index?",
+    "answer": "DynamoDB tables with two or n columns where the First Column is the indexed value where the second column is the primary key"
+  },
+  {
+    "id": 15,
+    "question": "What does disjoint mean in the context of DynamoDB partitions?",
+    "answer": "No two partitions would share the data."
+  },
+  {
+    "id": 16,
+    "question": "What does each partition hold?",
+    "answer": "Contiguous key ranges."
+  },
+  {
+    "id": 17,
+    "question": "How does DynamoDB ensure data durability and high availability?",
+    "answer": "By replicating partitions across multiple nodes with some replication factor."
+  },
+  {
+    "id": 18,
+    "question": "What is the purpose of distributing replicas across multiple availability zones?",
+    "answer": "To ensure high availability."
+  },
+  {
+    "id": 19,
+    "question": "What happens when one of the availability zones goes down?",
+    "answer": "You would still be able to serve the traffic from other zones."
+  },
+  {
+    "id": 20,
+    "question": "What are the copies of partitions called?",
+    "answer": "Replicas."
+  },
+  {
+    "id": 21,
+    "question": "How are the multiple copies of data kept in sync?",
+    "answer": "Using multipaxos."
+  },
+  {
+    "id": 22,
+    "question": "What happens when a replica detects that the leader is down?",
+    "answer": "A replica would initiate the leader election."
+  },
+  {
+    "id": 23,
+    "question": "What is the job of the leader?",
+    "answer": "The leader would take care of serving the rights."
+  },
+  {
+    "id": 24,
+    "question": "Besides rights, what else does the leader serve?",
+    "answer": "Strongly consistent reads."
+  },
+  {
+    "id": 25,
+    "question": "Where does the leader write incoming data?",
+    "answer": "Right ahead log file on its machine."
+  },
+  {
+    "id": 26,
+    "question": "What does the leader do after writing data to its write ahead log?",
+    "answer": "Sends the right to the other two nodes that serve the replica of the same partition."
+  },
+  {
+    "id": 27,
+    "question": "Where do the follower nodes write the incoming data?",
+    "answer": "They write it to their own right ahead log."
+  },
+  {
+    "id": 28,
+    "question": "What happens after data node C attains the quorum?",
+    "answer": "It primarily what it does is it responds back to the client right is successful."
+  },
+  {
+    "id": 29,
+    "question": "What is the advantage of splitting a table into partitions?",
+    "answer": "In case a partition is becoming hot you can actually split this partition into half half or basically whatever fraction you want to and you can then move it across different across different physical servers across different data nodes that you have"
+  },
+  {
+    "id": 30,
+    "question": "What happens when a partition becomes hot?",
+    "answer": "Split it in half distributor workload if one of this partition is you break it in half and distribute it simple"
+  },
+  {
+    "id": 31,
+    "question": "What does DynamoDB do to proactively manage data nodes?",
+    "answer": "It takes care of partition rebalancing."
+  },
+  {
+    "id": 32,
+    "question": "Does DynamoDB keep splitting partitions forever?",
+    "answer": "No."
+  },
+  {
+    "id": 33,
+    "question": "What data structure is used to store actual data?",
+    "answer": "B tree"
+  },
+  {
+    "id": 34,
+    "question": "What is log replica?",
+    "answer": "Storage replica without the data log replica only contains the log file the write ahead log file."
+  },
+  {
+    "id": 35,
+    "question": "What is the role of metadata service?",
+    "answer": "Holds the metadata basically which partition is present on which storage nodes."
+  },
+  {
+    "id": 36,
+    "question": "How does the router know where to forward the request to?",
+    "answer": "Router takes help from metadata to understand where to Route the request to then it routes the request to the corresponding storage node"
+  },
+  {
+    "id": 37,
+    "question": "Where are the replicas of the partitions stored?",
+    "answer": "Metadata service"
+  },
+  {
+    "id": 38,
+    "question": "How does DynamoDB improve performance of the system?",
+    "answer": "It caches the routing information locally on the router"
+  },
+  {
+    "id": 39,
+    "question": "If router service restarts, what happens?",
+    "answer": "The incoming request would come to this router Router would not have anything cached what's the fallback they would all call metadata service to get the response mirror data service would send their routing information."
+  },
+  {
+    "id": 40,
+    "question": "What component was built to prevent huge spike on metadata service when Router service restarts?",
+    "answer": "Memds a memory data store an in-memory remote distributed data store"
+  },
+  {
+    "id": 41,
+    "question": "What is the role of mmds?",
+    "answer": "Whose job is to hold the routing information"
+  },
+  {
+    "id": 42,
+    "question": "What data structures implemented by mmds?",
+    "answer": "Patricia plus Merkel tree combination"
+  },
+  {
+    "id": 43,
+    "question": "What is the function of auto admin service?",
+    "answer": "It basically takes care of hey is everyone doing their work properly or not hey is my fleet healthy hey is this partition healthy or not hey is this partition if this partition is configured to be of replication factor of three do we have three replicas for this partition or not."
+  },
+  {
+    "id": 44,
+    "question": "What is the role of storage admission control?",
+    "answer": "Ensures that your storage nodes are not overloaded and the requests are rate limited"
+  },
+  {
+    "id": 45,
+    "question": "What is essential because the customer is paying for 500 rights per second why would customer call 1000 requests per second it cannot it's your responsibility to block and throttle them?",
+    "answer": "Rate limiting."
+  },
+  {
+    "id": 46,
+    "question": "What is a global limit for a storage node?",
+    "answer": "That a my server at Max can handle 1000 requests per second."
+  },
+  {
+    "id": 47,
+    "question": "What does Auto admin service ensure regarding storage load?",
+    "answer": "The total limit of the storage node the total Global limit of the storage node should always be greater than the summation of the individual the limit the of individual partition that it is hosting"
+  },
+  {
+    "id": 48,
+    "question": "What is the use of read capacity units and write capacity units?",
+    "answer": "dynamodb configure something called as read capacity units and write capacity units and the idea is simple that if my table has let's say read capacity unit of 1000, right and suppose dynamodb chose to split my table into two partitions P1 and P2, so what would happen is I have 1000 uh read capacity units like 1000 requests per second to put it in simple terms and on that table I have two partitions P1 and P2 I would distribute it proportionally"
+  },
+  {
+    "id": 49,
+    "question": "What is throughput dilation?",
+    "answer": "You have diluted the throughput by horizontally scaling it"
+  },
+  {
+    "id": 50,
+    "question": "What is bursting?",
+    "answer": "You are allowing to support burst request coming in for a particular partition on a specific node"
+  },
+  {
+    "id": 51,
+    "question": "What is a token bucket?",
+    "answer": "Each storage node has a token bucket which says that hey, every second this token bucket will be will be replenished right"
+  },
+  {
+    "id": 52,
+    "question": "What happens when spikes are long lived?",
+    "answer": "Bursting cannot handle that for sure."
+  },
+  {
+    "id": 53,
+    "question": "What is Adaptive Capacity?",
+    "answer": "It adjusts the partition throughput in proportion"
+  },
+  {
+    "id": 54,
+    "question": "What type of metric do the long-lived spikes analyze to assign the provision capacity for each partition?",
+    "answer": "The amount of request"
+  },
+  {
+    "id": 55,
+    "question": "What is global admission control?",
+    "answer": "That there would be a centrally track of table level throughput"
+  },
+  {
+    "id": 56,
+    "question": "What is the concept of GAC?",
+    "answer": "The idea is that there would be a centrally track of table level throughput"
+  },
+  {
+    "id": 57,
+    "question": "What does request router maintain?",
+    "answer": "Local token bucket"
+  },
+  {
+    "id": 58,
+    "question": "What is durability?",
+    "answer": "Durability is more about you have to prevent, detect and correct any possible data issues that you have any possible data issues"
+  },
+  {
+    "id": 59,
+    "question": "What do you use in dynamodb to prevent Hardware failure?",
+    "answer": "Write ahead logs."
+  },
+  {
+    "id": 60,
+    "question": "How do you secure the Right Ahead logs?",
+    "answer": "Periodically archived to S3"
+  },
+  {
+    "id": 61,
+    "question": "What happens if a node goes down before the logs were replicated on S3?",
+    "answer": "You have other partition to take care of like other partition can give you that"
+  },
+  {
+    "id": 62,
+    "question": "What happens immediately when a node goes down?",
+    "answer": "I draw log replica for that and then take care of data replicas"
+  },
+  {
+    "id": 63,
+    "question": "What are silent data errors?",
+    "answer": "Data errors which are silent"
+  },
+  {
+    "id": 64,
+    "question": "What is the way you ensure if the data is correct to the disk, after the customer sends the data to the service?",
+    "answer": "Checksums."
+  },
+  {
+    "id": 65,
+    "question": "What is CRC?",
+    "answer": "Cyclic redundancy check"
+  },
+  {
+    "id": 66,
+    "question": "What does DynamoDB do to maintain data integrity?",
+    "answer": "Dynamod if we continuously verifies the data I dressed to ensure that all the three replicas of the data have the exact same data again check sums right everything anything that you read Around data Integrity is always have to do with checksums right it ensures that it is uh the checksums are there apart from that whatever is archived on S3 what is archived on S3 log files it periodically downloads the log files recreates a replica and then confirms if the data matches or not"
+  },
+  {
+    "id": 67,
+    "question": "What do they do with respect to aggressive testing?",
+    "answer": "At every single step they do stress test on storage nodes on API servers everywhere they do failure injection explicit failure injection on every part and they use formal methods like TLA plus"
+  },
+  {
+    "id": 68,
+    "question": "What does TLA plus give you?",
+    "answer": "Formal proof of distributed transactions and distributed flows and distributed systems"
+  },
+  {
+    "id": 69,
+    "question": "Where are dynamodb tables replicated?",
+    "answer": "Across availability Zone"
+  },
+  {
+    "id": 70,
+    "question": "What do you call it when checking resiliency against node failure against rack failure against availability Zone failure?",
+    "answer": "Chaos monkey"
+  },
+  {
+    "id": 71,
+    "question": "What does Pac Source use?",
+    "answer": "Table is split into partition each partition has multiple replicas and the partition the three replicas of the partition they form a Pax source group for consensus"
+  },
+  {
+    "id": 72,
+    "question": "What is availability of partition is so important with?",
+    "answer": "Consensus"
+  },
+  {
+    "id": 73,
+    "question": "How many paxos groups are present in dynamodb?",
+    "answer": "Thousand partitions there will be thousand paxos groups one for each partition and each set of replicas."
+  },
+  {
+    "id": 74,
+    "question": "What happens in Gray Network failures?",
+    "answer": "Network failures which uh are not really failures so you think that things failed but it did not actually fail"
+  },
+  {
+    "id": 75,
+    "question": "How does dynamodb ensure the gray network is solved?",
+    "answer": "says before any follower initiates a leader election what it would do is it would check with other the following hey do you also think that leader is down that's what it does"
+  },
+  {
+    "id": 76,
+    "question": "What does AWS sets up to measure what customer is seeing that who will be the customer of dynamodb the person who are on AWS infrastructure?",
+    "answer": "Canary apps"
+  },
+  {
+    "id": 77,
+    "question": "What must be more available than animal to DB?",
+    "answer": "All the services the dynamodb depends on"
+  },
+  {
+    "id": 78,
+    "question": "How does dynamodb handles if it has to depend on a service which has low available than it?",
+    "answer": "Caching"
+  },
+  {
+    "id": 79,
+    "question": "When dynamodb deploys, is there any impact on performance?",
+    "answer": "No."
+  },
+  {
+    "id": 80,
+    "question": "What must you have to do when anyone has to deploy with confidence?",
+    "answer": "Ensure that there is a strong rollback strategy"
+  },
+  {
+    "id": 81,
+    "question": "What type of deployments that dynamodb does?",
+    "answer": "Canary deployments"
+  },
+  {
+    "id": 82,
+    "question": "What must you have in Canary deployments?",
+    "answer": "Automatic rollback"
+  },
+  {
+    "id": 83,
+    "question": "What must you ensure when deployments are not Atomic?",
+    "answer": "The code that you are writing is Backward Compatible"
+  },
+  {
+    "id": 84,
+    "question": "What type of deployment that dynamodb handles when there is not a backward compatability?",
+    "answer": "Read write deployment"
+  },
+  {
+    "id": 85,
+    "question": "What is the idea behind Read Write deployment?",
+    "answer": "That you should never deploy the right changes unless there is a reader available to read them"
+  },
+  {
+    "id": 86,
+    "question": "What must you deploy first if you have a Read Write deployment?",
+    "answer": "deploy the consumers that have the capacity of handling the new type of messages and then you deploy the producers who are producing that type of messages"
+  },
+  {
+    "id": 87,
+    "question": "What is the minimum expected performance from DynamoDB?",
+    "answer": "Less than 5 millisecond."
+  },
+  {
+    "id": 88,
+    "question": "What does the workload have to ensure regarding resource utilization?",
+    "answer": "High resource utilization to keep the infrastructure expenditure to bare minimum."
+  },
+  {
+    "id": 89,
+    "question": "What guarantees that the dynamo DB table has to give the user?",
+    "answer": "Boundless scale to tables"
+  },
+  {
+    "id": 90,
+    "question": "Why dynamodb does not keeps on splitting to a certain depth?",
+    "answer": "Because after some time that load would go away, right so understanding when to make that split so important right so dynamodb does not just keep splitting forever"
+  },
+  {
+    "id": 91,
+    "question": "How does storage replica looks like?",
+    "answer": "Each storage replica look something like this these are storage replicas then in dynamodb there is also called as there is also something called as log replica"
+  },
+  {
+    "id": 92,
+    "question": "Where the storage service takes the rights to?",
+    "answer": "The storage service is the one that takes care of all the storage thing across storage nodes and replication and ensuring that uh the end replication factor for each partition is met all of that goes on the storage side of things"
+  },
+  {
+    "id": 93,
+    "question": "When must be the rights is considered successful on the consensus?",
+    "answer": "When the Right comes to the leader from that leader it sends it to the replicas that replica simply adds it to their log files and responds back they are not ensuring that it is added on the data"
+  },
+  {
+    "id": 94,
+    "question": "What is the use of having multiple availabilty zones?",
+    "answer": "To give High redundancy to give to ensure High availability you need to make your data redundant this is how they do it"
+  },
+  {
+    "id": 95,
+    "question": "Can the eventual read be served by any data nodes?",
+    "answer": "Yes"
+  },
+  {
+    "id": 96,
+    "question": "What happens to each of these instances?",
+    "answer": "Typically register all the operations that you are getting put a key delete a key whatever the operation is they all are getting registered over here"
+  },
+  {
+    "id": 97,
+    "question": "Why is it the problem to use uniform querying of data?",
+    "answer": "which means we have some breathing space"
+  },
+  {
+    "id": 98,
+    "question": "What should never breach?",
+    "answer": "You should no matter what you should never breach the maximum that a storage node can handle that's the thing"
+  },
+  {
+    "id": 99,
+    "question": "If I am writing to your table, why are you throttling me?",
+    "answer": "the Adaptive capacity the plan is foreign capacity is adaptive capacity it adjusts the partition throughput in proportion"
+  },
+  {
+    "id": 100,
+    "question": "When does a system go down?",
+    "answer": "A system goes down when it sees very high load right and it is not provisioned enough to handle that load"
+  }
+]

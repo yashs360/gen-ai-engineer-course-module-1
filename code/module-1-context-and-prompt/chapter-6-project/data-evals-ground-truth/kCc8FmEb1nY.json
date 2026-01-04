@@ -1,0 +1,502 @@
+[
+  {
+    "id": 1,
+    "question": "What AI system has taken the world and AI community by storm?",
+    "answer": "Chat GPT"
+  },
+  {
+    "id": 2,
+    "question": "What type of tasks does Chat GPT allow you to perform?",
+    "answer": "Text-based tasks"
+  },
+  {
+    "id": 3,
+    "question": "What can AI knowledge bring according to one of the examples?",
+    "answer": "Prosperity"
+  },
+  {
+    "id": 4,
+    "question": "Is Chat GPT a deterministic or probabilistic system?",
+    "answer": "Probabilistic"
+  },
+  {
+    "id": 5,
+    "question": "What kind of websites index interactions with Chat GPT?",
+    "answer": "Humorous"
+  },
+  {
+    "id": 6,
+    "question": "What is Chat GPT referred to as, due to its modeling of word sequences?",
+    "answer": "A language model"
+  },
+  {
+    "id": 7,
+    "question": "What does GPT stand for?",
+    "answer": "Generatively pre-trained Transformer"
+  },
+  {
+    "id": 8,
+    "question": "In what year was the Transformer architecture proposed?",
+    "answer": "2017"
+  },
+  {
+    "id": 9,
+    "question": "What kind of paper did the Transformer architecture appear in?",
+    "answer": "A machine translation paper"
+  },
+  {
+    "id": 10,
+    "question": "What is the name of the toy data set that will be used?",
+    "answer": "Tiny Shakespeare"
+  },
+  {
+    "id": 11,
+    "question": "What is the size of the 'tiny Shakespeare' data set?",
+    "answer": "About 1 megabyte"
+  },
+  {
+    "id": 12,
+    "question": "When the Transformer neural network looks at characters, what is it likely to do?",
+    "answer": "Predict the next character"
+  },
+  {
+    "id": 13,
+    "question": "What type of language is the system trained to generate?",
+    "answer": "Shakespeare-like language"
+  },
+  {
+    "id": 14,
+    "question": "At what level does Chat GPT generate text?",
+    "answer": "Token by token"
+  },
+  {
+    "id": 15,
+    "question": "What is the name of the GitHub repository mentioned for training Transformers?",
+    "answer": "NanoGPT"
+  },
+  {
+    "id": 16,
+    "question": "What is interesting about the NanoGPT repository?",
+    "answer": "It is a very simple implementation."
+  },
+  {
+    "id": 17,
+    "question": "How many lines of code are in each of the files in NanoGPT?",
+    "answer": "300"
+  },
+  {
+    "id": 18,
+    "question": "What earlier version of Open AI's GPT can NanoGPT reproduce the performance of?",
+    "answer": "GPT-2"
+  },
+  {
+    "id": 19,
+    "question": "Where can the finished code be found?",
+    "answer": "In the NanoGPT repository"
+  },
+  {
+    "id": 20,
+    "question": "What is the goal of the lecture?",
+    "answer": "To make you understand how Chat GPT works under the hood"
+  },
+  {
+    "id": 21,
+    "question": "What two skills are required to understand how Chat GPT works?",
+    "answer": "Proficiency in Python and basic understanding of calculus and statistics"
+  },
+  {
+    "id": 22,
+    "question": "What is required to be able to follow along with the code?",
+    "answer": "A Google Collab jupyter notebook"
+  },
+  {
+    "id": 23,
+    "question": "Roughly, how many characters are being worked with?",
+    "answer": "1 million"
+  },
+  {
+    "id": 24,
+    "question": "What is the vocabulary size?",
+    "answer": "65"
+  },
+  {
+    "id": 25,
+    "question": "What does tokenizing the input text mean?",
+    "answer": "Convert the raw text as a string to some sequence of integers."
+  },
+  {
+    "id": 26,
+    "question": "When a text like 'hi there' is encoded, what does it become?",
+    "answer": "A list of integers that represents that string"
+  },
+  {
+    "id": 27,
+    "question": "What does Google use to encode text into integers?",
+    "answer": "Sentence piece"
+  },
+  {
+    "id": 28,
+    "question": "What does the Tik token Library use?",
+    "answer": "A byte pair encode tokenizer"
+  },
+  {
+    "id": 29,
+    "question": "Instead of just having 65 possible characters or tokens, how many do they have?",
+    "answer": "50,256"
+  },
+  {
+    "id": 30,
+    "question": "What can you trade off when encoding?",
+    "answer": "The code book size and the sequence lengths"
+  },
+  {
+    "id": 31,
+    "question": "What tokenizer is used for simplicity?",
+    "answer": "Character level tokenizer"
+  },
+  {
+    "id": 32,
+    "question": "What library starts to be used at this point?",
+    "answer": "Pytorch library"
+  },
+  {
+    "id": 33,
+    "question": "What is the text in tiny Shakespeare wrapped in?",
+    "answer": "A torch.tensor"
+  },
+  {
+    "id": 34,
+    "question": "What percentage of the data set is used for training?",
+    "answer": "90%"
+  },
+  {
+    "id": 35,
+    "question": "What percentage of the data set is used for validation?",
+    "answer": "10%"
+  },
+  {
+    "id": 36,
+    "question": "Why is the validation data kept on the side?",
+    "answer": "Because we don't want just a perfect memorization of this exact Shakespeare."
+  },
+  {
+    "id": 37,
+    "question": "Are entire texts fed into the Transformer all at once?",
+    "answer": "No"
+  },
+  {
+    "id": 38,
+    "question": "What are the chunks of data called that the Transformer trains on?",
+    "answer": "Blocks"
+  },
+  {
+    "id": 39,
+    "question": "What is the block size used initially?",
+    "answer": "Eight"
+  },
+  {
+    "id": 40,
+    "question": "How many individual examples are packed in a chunk of nine characters?",
+    "answer": "Eight"
+  },
+  {
+    "id": 41,
+    "question": "Why does the transform need to be used to seeing contexts between 1 and block size?",
+    "answer": "Because it's going to be useful later during inference"
+  },
+  {
+    "id": 42,
+    "question": "Besides the time dimension, what other dimension is there to care about?",
+    "answer": "The batch dimension"
+  },
+  {
+    "id": 43,
+    "question": "What is the batch size?",
+    "answer": "How many independent sequences we are processing every forward backward pass of the Transformer"
+  },
+  {
+    "id": 44,
+    "question": "What happens when you generate random positions to grab a chunk out of?",
+    "answer": "You actually generate batch size number of random offsets"
+  },
+  {
+    "id": 45,
+    "question": "What is the simplest possible neural network, in the case of language modeling?",
+    "answer": "The Byram language model"
+  },
+  {
+    "id": 46,
+    "question": "What is the name of the module that is imported from the Pytorch library?",
+    "answer": "NN module"
+  },
+  {
+    "id": 47,
+    "question": "What happens when the inputs are passed into the token embedding table?",
+    "answer": "Every single integer in our input is going to refer to this embedding table and it's going to pluck out a row of that embedding table corresponding to its index"
+  },
+  {
+    "id": 48,
+    "question": "What are the scores for the next character in the sequence?",
+    "answer": "The logits"
+  },
+  {
+    "id": 49,
+    "question": "What is a good way to measure the quality of the predictions?",
+    "answer": "To use the negative log likelihood loss"
+  },
+  {
+    "id": 50,
+    "question": "What name is the negative log likelihood loss implemented under in Pytorch?",
+    "answer": "Cross entropy"
+  },
+  {
+    "id": 51,
+    "question": "What is the dimension that Pytorch expects the channels to be?",
+    "answer": "The second dimension"
+  },
+  {
+    "id": 52,
+    "question": "What is the shape of the targets?",
+    "answer": "B by T"
+  },
+  {
+    "id": 53,
+    "question": "Because there are 65 possible vocabulary elements, what should the loss be?",
+    "answer": "About 4.17"
+  },
+  {
+    "id": 54,
+    "question": "What should this function's, 'generate', job be?",
+    "answer": "To take a b BYT and make it a b BYT plus 1 plus 2 plus three as many as we want Max new tokens"
+  },
+  {
+    "id": 55,
+    "question": "What does the 'Tor.multinomial' do?",
+    "answer": "Sample from those probabilities"
+  },
+  {
+    "id": 56,
+    "question": "What is the element standing for a new line character?",
+    "answer": "Zero"
+  },
+  {
+    "id": 57,
+    "question": "What does the optimizer ATM W do?",
+    "answer": "Take the gradients and update the parameters using the gradients"
+  },
+  {
+    "id": 58,
+    "question": "What is a typical good setting for the learning rate?",
+    "answer": "Roughly 3 E4"
+  },
+  {
+    "id": 59,
+    "question": "What is the estimate loss function used for?",
+    "answer": "It averages up the loss over multiple batches"
+  },
+  {
+    "id": 60,
+    "question": "What does the 'torch up nograd' context manager do?",
+    "answer": "Tells pytorch that everything that happens inside this function we will not call do backward on"
+  },
+  {
+    "id": 61,
+    "question": "If a GPU is being used, what will device become?",
+    "answer": "Cuda"
+  },
+  {
+    "id": 62,
+    "question": "What needs to be done to use Cuda, when device becomes Cuda?",
+    "answer": "We need to make sure that when we load the data we move it to device, and when we create the model we want to move the model parameters to device"
+  },
+  {
+    "id": 63,
+    "question": "Why is the model set to evaluation phase?",
+    "answer": "Because some layers will have different behavior at inference time or training time"
+  },
+  {
+    "id": 64,
+    "question": "What is being called using matrix multiplication?",
+    "answer": "Weighted aggregations"
+  },
+  {
+    "id": 65,
+    "question": "What is emitted by every single node, or every single token at each position?",
+    "answer": "Two vectors: a query and a key"
+  },
+  {
+    "id": 66,
+    "question": "What do the keys and the queries do products with?",
+    "answer": "Themselves"
+  },
+  {
+    "id": 67,
+    "question": "What is one more part to a single self attention head?",
+    "answer": "When we do the aggregation, we don't actually aggregate the tokens exactly, we aggregate we produce one more value here and we call that the value"
+  },
+  {
+    "id": 68,
+    "question": "What are X's considered?",
+    "answer": "Private information to this token"
+  },
+  {
+    "id": 69,
+    "question": "What does attention act over?",
+    "answer": "A set of vectors in this graph"
+  },
+  {
+    "id": 70,
+    "question": "If a convolution operation is run, what is there a very specific sort of layout of?",
+    "answer": "The information in space"
+  },
+  {
+    "id": 71,
+    "question": "Do the elements across the batch Dimension, which are independent examples, talk to each other?",
+    "answer": "No"
+  },
+  {
+    "id": 72,
+    "question": "In encoder blocks, what do you do to the code?",
+    "answer": "You would delete this line of code allowing all the noes to completely talk to each other"
+  },
+  {
+    "id": 73,
+    "question": "What is the scaled attention for, in the attention is all you need paper?",
+    "answer": "Given query key and value, you've U multiplied the query and a key, you've soft maxed it, and then we are aggregating the values"
+  },
+  {
+    "id": 74,
+    "question": "In the head module, what are the key query and the value layers?",
+    "answer": "Linear layers"
+  },
+  {
+    "id": 75,
+    "question": "What kind of head is a code implementing?",
+    "answer": "A single head of self attention"
+  },
+  {
+    "id": 76,
+    "question": "Why do we never pass in more than block siiz elements in the 'generate' function?",
+    "answer": "Because now we're using positional embeddings we can never have more than block size coming in because if idx is more than block size then our position embedding table is going to run out of scope because it only has embeddings for up to block size"
+  },
+  {
+    "id": 77,
+    "question": "In Pytorch, how can you create multiple heads?",
+    "answer": "By simply creating multiple heads"
+  },
+  {
+    "id": 78,
+    "question": "How many communication channels are there?",
+    "answer": "Four"
+  },
+  {
+    "id": 79,
+    "question": "What is the multi-headed self?",
+    "answer": "The Communication"
+  },
+  {
+    "id": 80,
+    "question": "What is the feed forward doing?",
+    "answer": "They need to think on that data individually"
+  },
+  {
+    "id": 81,
+    "question": "What happens in a block?",
+    "answer": "Intersperses communication and then computation"
+  },
+  {
+    "id": 82,
+    "question": "What is the supervision?",
+    "answer": "The gradients from the loss"
+  },
+  {
+    "id": 83,
+    "question": "What paper do the skip connections come from?",
+    "answer": "The presidual learning for image recognition"
+  },
+  {
+    "id": 84,
+    "question": "What happens during back propagation?",
+    "answer": "Addition distributes gradients equally to both of its branches that that fed as the input"
+  },
+  {
+    "id": 85,
+    "question": "What layer does the feed forward part here in the position wise feed forward networks consist of?",
+    "answer": "Simple little MLP"
+  },
+  {
+    "id": 86,
+    "question": "What are all the dimensions that layer Norm can span?",
+    "answer": "Zero dimensions, one dimensions, and two dimensions"
+  },
+  {
+    "id": 87,
+    "question": "How often does a batchor do 1D normalize it?",
+    "answer": "Column-wise"
+  },
+  {
+    "id": 88,
+    "question": "What has the layer Norm made more code identical to?",
+    "answer": "Batchor 1D"
+  },
+  {
+    "id": 89,
+    "question": "In now it is a bit, where is more commonly used to apply the layer Norm?",
+    "answer": "Before the transformation"
+  },
+  {
+    "id": 90,
+    "question": "When the layer Norm is normalizing our features, where are the mean and the variance taken over?",
+    "answer": "32 numbers"
+  },
+  {
+    "id": 91,
+    "question": "What does the n layer specify?",
+    "answer": "How many layers of the blocks we're going to have"
+  },
+  {
+    "id": 92,
+    "question": "What is dropout?",
+    "answer": "A regularization technique"
+  },
+  {
+    "id": 93,
+    "question": "What does dropping out intermediate calculations achieve?",
+    "answer": "Randomly prevent some of the nodes from communicating"
+  },
+  {
+    "id": 94,
+    "question": "Does the architecture exactly match the paper?",
+    "answer": "No"
+  },
+  {
+    "id": 95,
+    "question": "Is there any cross attention in this code?",
+    "answer": "No"
+  },
+  {
+    "id": 96,
+    "question": "What does it mean that the original paper had an incoder decoder architecture?",
+    "answer": "That it is a machine translation paper"
+  },
+  {
+    "id": 97,
+    "question": "Where do the keys and the values come from if the queries are produced from X?",
+    "answer": "A whole separate external source"
+  },
+  {
+    "id": 98,
+    "question": "Where can you find nanoGPT?",
+    "answer": "In my GitHub"
+  },
+  {
+    "id": 99,
+    "question": "How many parameters are in the NanoGPT Transformer model?",
+    "answer": "About 10 million"
+  },
+  {
+    "id": 100,
+    "question": "What two stages are there to train in chat GPT?",
+    "answer": "The pre-training stage and the fine-tuning stage"
+  }
+]
